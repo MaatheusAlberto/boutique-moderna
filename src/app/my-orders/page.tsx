@@ -38,30 +38,32 @@ const MyOrdersPage = async () => {
   ]);
 
   return (
-    <>
-      <Header categories={categories} />
-      <main className="mx-auto max-w-7xl px-5 py-6 lg:px-8 lg:py-8">
-        <div className="space-y-6">
-          <h1 className="text-xl font-semibold lg:text-2xl">Meus Pedidos</h1>
-          <Orders
-            orders={orders.map((order) => ({
-              id: order.id,
-              totalPriceInCents: order.totalPriceInCents,
-              status: order.status,
-              createdAt: order.createdAt,
-              items: order.items.map((item) => ({
-                imageUrl: item.productVariant.imageUrl,
-                productName: item.productVariant.product.name,
-                productVariantName: item.productVariant.name,
-                priceInCents: item.productVariant.priceInCents,
-                quantity: item.quantity,
-              })),
-            }))}
-          />
-        </div>
-      </main>
+    <div className="flex min-h-screen flex-col">
+      <div className="flex-1">
+        <Header categories={categories} />
+        <main className="mx-auto max-w-7xl px-5 py-6 lg:px-8 lg:py-8">
+          <div className="space-y-6 pb-20">
+            <h1 className="text-xl font-semibold lg:text-2xl">Meus Pedidos</h1>
+            <Orders
+              orders={orders.map((order) => ({
+                id: order.id,
+                totalPriceInCents: order.totalPriceInCents,
+                status: order.status,
+                createdAt: order.createdAt,
+                items: order.items.map((item) => ({
+                  imageUrl: item.productVariant.imageUrl,
+                  productName: item.productVariant.product.name,
+                  productVariantName: item.productVariant.name,
+                  priceInCents: item.productVariant.priceInCents,
+                  quantity: item.quantity,
+                })),
+              }))}
+            />
+          </div>
+        </main>
+      </div>
       <Footer />
-    </>
+    </div>
   );
 };
 

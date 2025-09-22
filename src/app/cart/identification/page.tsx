@@ -52,41 +52,43 @@ const IdentificationPage = async () => {
   );
 
   return (
-    <>
-      <Header categories={categories} />
-      <main className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="space-y-6 py-6 lg:space-y-8 lg:py-8">
-          <h1 className="text-xl font-semibold lg:text-2xl">
-            Finalizar Compra
-          </h1>
+    <div className="flex min-h-screen flex-col">
+      <div className="flex-1">
+        <Header categories={categories} />
+        <main className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="space-y-6 py-6 pb-20 lg:space-y-8 lg:py-8">
+            <h1 className="text-xl font-semibold lg:text-2xl">
+              Finalizar Compra
+            </h1>
 
-          <div className="lg:grid lg:grid-cols-3 lg:gap-8">
-            <div className="lg:col-span-2">
-              <Addresses
-                shippingAddresses={shippingAddresses}
-                defaultShippingAddressId={cart.shippingAddress?.id || null}
-              />
-            </div>
+            <div className="lg:grid lg:grid-cols-3 lg:gap-8">
+              <div className="lg:col-span-2">
+                <Addresses
+                  shippingAddresses={shippingAddresses}
+                  defaultShippingAddressId={cart.shippingAddress?.id || null}
+                />
+              </div>
 
-            <div className="lg:col-span-1">
-              <CartSummary
-                subtotalInCents={cartTotalInCents}
-                totalInCents={cartTotalInCents}
-                products={cart.items.map((item) => ({
-                  id: item.productVariant.id,
-                  name: item.productVariant.product.name,
-                  variantName: item.productVariant.name,
-                  quantity: item.quantity,
-                  priceInCents: item.productVariant.priceInCents,
-                  imageUrl: item.productVariant.imageUrl,
-                }))}
-              />
+              <div className="lg:col-span-1">
+                <CartSummary
+                  subtotalInCents={cartTotalInCents}
+                  totalInCents={cartTotalInCents}
+                  products={cart.items.map((item) => ({
+                    id: item.productVariant.id,
+                    name: item.productVariant.product.name,
+                    variantName: item.productVariant.name,
+                    quantity: item.quantity,
+                    priceInCents: item.productVariant.priceInCents,
+                    imageUrl: item.productVariant.imageUrl,
+                  }))}
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </main>
+        </main>
+      </div>
       <Footer />
-    </>
+    </div>
   );
 };
 
